@@ -1,7 +1,4 @@
-"""Plaso/log2timeline super-timeline tool wrappers.
-
-Exposes timeline extraction and filtering as typed functions.
-"""
+"""Plaso/log2timeline: typed MCP tool wrappers."""
 import json
 
 from mcp.server import Server
@@ -15,7 +12,6 @@ def register(server: Server):
     async def extract_timeline(
         arguments: dict,
     ) -> list[TextContent]:
-        """Extract a super-timeline from a disk image or directory using log2timeline."""
         tool_name = "extract_timeline"
         source_path = arguments.get("source_path", "")
         output_path = arguments.get("output_path", "")
@@ -79,7 +75,6 @@ def register(server: Server):
     async def filter_timeline(
         arguments: dict,
     ) -> list[TextContent]:
-        """Filter and sort a plaso storage file using psort."""
         tool_name = "filter_timeline"
         plaso_path = arguments.get("plaso_path", "")
         output_path = arguments.get("output_path", "")

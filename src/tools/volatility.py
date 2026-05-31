@@ -1,11 +1,7 @@
-"""Volatility 3 memory forensics tool wrappers.
-
-Exposes typed functions for memory analysis instead of raw shell access.
-The agent calls these functions, not arbitrary vol.py commands.
-"""
+"""Volatility 3 memory forensics: typed MCP tool wrappers."""
 import json
-import csv
-import io
+
+
 
 from mcp.server import Server
 from mcp.types import TextContent
@@ -25,7 +21,6 @@ SUPPORTED_PLUGINS = {
 
 
 def parse_vol_output(raw: str) -> list[dict]:
-    """Parse Volatility's default text table output into structured records."""
     lines = raw.strip().splitlines()
     if len(lines) < 2:
         return []

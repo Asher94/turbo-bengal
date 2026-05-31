@@ -1,7 +1,4 @@
-"""Sleuth Kit filesystem forensics tool wrappers.
-
-Exposes file listing, file extraction, and partition info as typed functions.
-"""
+"""Sleuth Kit filesystem forensics: typed MCP tool wrappers."""
 import json
 
 from mcp.server import Server
@@ -11,7 +8,6 @@ from src.tools.base import ToolResult, run_tool, validate_path_is_file
 
 
 def parse_fls_output(raw: str) -> list[dict]:
-    """Parse fls output into structured file entries."""
     entries = []
     for line in raw.strip().splitlines():
         if not line.strip():
@@ -26,7 +22,6 @@ def parse_fls_output(raw: str) -> list[dict]:
 
 
 def parse_mmls_output(raw: str) -> list[dict]:
-    """Parse mmls partition table output into structured records."""
     partitions = []
     for line in raw.strip().splitlines():
         if not line.strip() or line.startswith("DOS") or line.startswith("Units"):
@@ -49,7 +44,6 @@ def register(server: Server):
     async def list_files(
         arguments: dict,
     ) -> list[TextContent]:
-        """List files and directories in a disk image using fls."""
         tool_name = "list_files"
         image_path = arguments.get("image_path", "")
         inode = arguments.get("inode")
@@ -116,7 +110,6 @@ def register(server: Server):
     async def list_partitions(
         arguments: dict,
     ) -> list[TextContent]:
-        """List partitions in a disk image using mmls."""
         tool_name = "list_partitions"
         image_path = arguments.get("image_path", "")
 
@@ -172,7 +165,6 @@ def register(server: Server):
     async def extract_file(
         arguments: dict,
     ) -> list[TextContent]:
-        """Extract a file from a disk image by inode using icat."""
         tool_name = "extract_file"
         image_path = arguments.get("image_path", "")
         inode = arguments.get("inode")
